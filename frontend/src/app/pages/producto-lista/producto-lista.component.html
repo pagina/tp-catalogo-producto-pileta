@@ -1,0 +1,58 @@
+<section class="tarjeta">
+  <div class="encabezado">
+    <h1>Catálogo de productos de pileta</h1>
+    <a routerLink="/productos/nuevo" class="boton">+ Nuevo producto</a>
+  </div>
+
+  <input
+    type="text"
+    class="buscador"
+    placeholder="Buscar por nombre..."
+    [value]="termino()"
+    (input)="buscar($event)"
+  />
+
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p>Cargando productos...</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of productosFiltrados(); track p.id) {
+          <tr>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.categoria?.nombre }}</td>
+            <td>{{ p.precio | currency: 'ARS' : 'symbol-narrow' : '1.2-2' }}</td>
+            <td>{{ p.stock }}</td>
+            <td>
+              <span [class]="p.activo ? 'etiqueta activo' : 'etiqueta inactivo'">
+                {{ p.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="acciones">
+              <button type="button" (click)="editar(p.id!)">Editar</button>
+              <button type="button" class="peligro" (click)="eliminar(p)">Eliminar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="vacio">No hay productos que coincidan.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

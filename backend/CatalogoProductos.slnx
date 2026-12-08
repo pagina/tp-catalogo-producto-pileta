@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="entity_library/entity_library.csproj" />
+  <Project Path="dao_library/dao_library.csproj" />
+  <Project Path="api/api.csproj" />
+</Solution>

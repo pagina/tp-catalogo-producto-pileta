@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #eef6fa; color: #1c2b33; }
+.barra { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: #0b6fa4; }
+.barra a { color: #fff; text-decoration: none; margin-left: 18px; }
+.barra .logo { font-weight: bold; font-size: 1.2rem; margin-left: 0; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.tarjeta { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.centrado { text-align: center; }
+.encabezado { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+h1 { margin: 0 0 16px; font-size: 1.5rem; }
+.buscador { width: 100%; padding: 10px; margin: 12px 0 16px; border: 1px solid #b8c9d1; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e1eaee; }
+th { background: #f3f8fb; }
+.vacio { text-align: center; color: #667; }
+.acciones { white-space: nowrap; }
+button, .boton { cursor: pointer; border: none; border-radius: 6px; padding: 8px 14px; background: #0b6fa4; color: #fff; text-decoration: none; font-size: .95rem; display: inline-block; }
+button:disabled { background: #9db6c2; cursor: not-allowed; }
+button.peligro { background: #c0392b; margin-left: 6px; }
+.boton.secundario { background: #6c7a82; }
+.etiqueta { padding: 3px 10px; border-radius: 12px; font-size: .8rem; }
+.etiqueta.activo { background: #d4f1dc; color: #1e6b36; }
+.etiqueta.inactivo { background: #eadcdc; color: #8a2f2f; }
+form { display: flex; flex-direction: column; max-width: 480px; }
+label { margin-top: 14px; font-weight: bold; }
+label.check { font-weight: normal; }
+input[type=text], input[type=number], select { padding: 10px; margin-top: 6px; border: 1px solid #b8c9d1; border-radius: 6px; font-size: 1rem; }
+.error { color: #c0392b; margin-top: 4px; }
+.mensaje-error { background: #fdecea; color: #a02a1e; padding: 10px; border-radius: 6px; margin-top: 14px; }
+.botones { display: flex; gap: 10px; margin-top: 20px; }
+.estado { color: #667; font-size: .85rem; margin-top: 20px; }
