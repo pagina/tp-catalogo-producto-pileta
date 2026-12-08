@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Producto } from '../../models/producto';
 import { ProductoService } from '../../services/producto.service';
@@ -20,11 +20,11 @@ export class ProductoListaComponent {
   cargando = signal(true);
   error = signal('');
 
-  // Lista filtrada por nombre, se recalcula sola cuando cambia productos o termino
-  productosFiltrados = computed(() => {
+  // Lista filtrada por nombre, se calcula cada vez que la tabla la pide
+  productosFiltrados(): Producto[] {
     const texto = this.termino().trim().toLowerCase();
     return this.productos().filter((p) => p.nombre.toLowerCase().includes(texto));
-  });
+  }
 
   constructor() {
     this.cargarProductos();

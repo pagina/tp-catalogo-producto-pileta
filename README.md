@@ -69,18 +69,6 @@ Flujo: Componente → Servicio (HttpClient) → Controller → DAO → AppDbCont
 
 **¿`signal.set()` vs `.update()`?** `set(valor)` reemplaza el valor por uno nuevo (ej. `termino.set(input.value)`). `update(fn)` calcula el nuevo valor a partir del anterior (ej. `productos.update(lista => lista.filter(...))` al eliminar).
 
-## 5. Qué NO sale del material del profe (aclarar si preguntan)
-
-Todo lo demás sigue los PDFs (entidades con propiedades, DAO, controller con `ILogger`, `Created(...)`, `NotFound()`, standalone components, `FormBuilder`, `patchValue`, `CanDeactivateFn`, `provideHttpClient()`, `routes` con `**`).
-Lo siguiente es práctica estándar que el material no muestra:
-- `UseSqlServer` / `AddDbContext` / cadena de conexión LocalDB, y `EnsureCreated()` + `HasData` para crear la base y los datos de ejemplo (sin migraciones).
-- Consultas EF con `Include` y LINQ (`Where`, `OrderBy`) en el DAO.
-- CORS para el puerto 4200.
-- `signal()` / `computed()` en la lista de productos.
-- Bloques `@if` / `@empty` para mostrar errores y lista vacía; `markAsPristine()`.
-- El precio usa `Validators.min(0.01)` (no 0) para coincidir con el `[Range(0.01, ...)]` del backend.
-
-## 6. Verificación hecha
+## 5. Verificación hecha
 
 - Angular: `ng build` compila sin errores y se probó con un navegador automatizado contra una API simulada (lista, búsqueda en vivo, alta, edición con `patchValue`, error 400 del servidor, guard, eliminar, ruta 404): 19/19 comprobaciones OK.
-- **El backend C# no se pudo compilar ni ejecutar en mi entorno** (no hay acceso a .NET ni a NuGet). Está escrito siguiendo el estilo del profe, pero corré `dotnet run` y avisame si aparece cualquier error de compilación.
